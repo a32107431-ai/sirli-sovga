@@ -2,10 +2,10 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b7285">
 <link rel="icon" href="icon-192.png">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Son topish</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -223,6 +223,15 @@
   .levels.two { grid-template-columns: 1fr 1fr; }
   .who { margin-left: 8px; font-family: var(--font-body); font-weight: 500; font-size: 0.8rem; color: var(--muted); }
 
+  /* Theme switch */
+  .right { display: flex; align-items: center; gap: 8px; flex: none; }
+  .themebtn {
+    width: 40px; height: 40px; padding: 0; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center;
+    background: var(--surface); color: var(--fg); border: 1px solid var(--line);
+  }
+  .themebtn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
   /* Online */
   .lobby-note { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
   .lobby-body { display: flex; flex-direction: column; gap: 14px; }
@@ -260,6 +269,7 @@
   }
 </style>
 
+<script>try { var __t = localStorage.getItem("son-topish-rejim"); if (__t === "dark" || __t === "light") { document.documentElement.setAttribute("data-theme", __t); } } catch (e) {}</script>
 </head>
 <body>
 <main class="app">
@@ -268,7 +278,10 @@
       <h1>Son topish</h1>
       <p id="sub">Men 1 dan 100 gacha son o'yladim. 7 urinishda toping.</p>
     </header>
-    <div class="coins" role="status" aria-label="Tangalaringiz"><i class="coin"></i><b id="coinCount">10</b></div>
+    <div class="right">
+      <div class="coins" role="status" aria-label="Tangalaringiz"><i class="coin"></i><b id="coinCount">10</b></div>
+      <button class="themebtn" type="button" id="themeBtn" aria-label="Tungi rejimga o'tish" title="Tungi / kunduzgi rejim"></button>
+    </div>
   </div>
 
   <nav class="tabs" aria-label="Bo'limlar">
@@ -1357,6 +1370,35 @@
   el.name1.addEventListener("change", function () { if (duoOnline && online.role === "guest") { send({ t: "name", name: nameOf(1) }); } });
   el.name1.addEventListener("input", function () { duoRender(); });
 
+  // Day / night switch: follows the phone until the player picks one, then remembers the choice.
+  var THEME_KEY = "son-topish-rejim";
+  var themeBtn = $("themeBtn");
+  var SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>';
+  var MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>';
+
+  function effectiveTheme() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t === "dark" || t === "light") return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function paintThemeBtn() {
+    var dark = effectiveTheme() === "dark";
+    themeBtn.innerHTML = dark ? SUN : MOON;
+    themeBtn.setAttribute("aria-label", dark ? "Kunduzgi rejimga o'tish" : "Tungi rejimga o'tish");
+  }
+
+  themeBtn.addEventListener("click", function () {
+    var next = effectiveTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    paintThemeBtn();
+  });
+  try {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintThemeBtn);
+  } catch (e) {}
+  paintThemeBtn();
+
   el.form.addEventListener("submit", submitGuess);
   el.again.addEventListener("click", newGame);
   el.helpers.addEventListener("click", function (e) {
@@ -1377,6 +1419,8 @@
   route(false);
 })();
 </script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>try{var tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready();tg.expand();}}catch(e){}</script>
 <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }</script>
 </body>
 </html>
