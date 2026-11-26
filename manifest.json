@@ -1,11 +1,11 @@
 {
-  "name": "Son topish",
-  "short_name": "Son topish",
-  "description": "Son topish o'yini",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#000000"
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Son topish",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Son topish",
+  "start_url": "/",
+  "theme_color": "#ffffff"
 }
