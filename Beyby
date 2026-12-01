@@ -9,21 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: one full-screen stage, four scenes (envelope, letter, question, yes) over falling petals. */
-:root {
-  --bg: #1a0610;
-  --bg-2: #3b0b20;
-  --rose: #e9a3b6;
-  --gold: #e8c58e;
-  --ink: #fdeff2;
-  --muted: #d3a7b4;
-  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+:rooant Garamond", Georgia, "Times New Roman", serif;
   --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: dark;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding
 html, body { height: 100%; }
 body {
-  background: var(--bg);
+  background: var(--bg
   background-image:
     radial-gradient(ellipse at 50% 0%, var(--bg-2) 0%, transparent 65%),
     radial-gradient(ellipse at 50% 100%, #2a0816 0%, transparent 60%);
