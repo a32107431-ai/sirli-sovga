@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kechir meni</title>
+<title>Sevgi maktubi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: one full-screen stage, scenes (envelope, letter, photos, question, answer) over falling petals. */
+/* Layout idea: one full-screen stage, four scenes (envelope, letter, question, yes) over falling petals. */
 :root {
   --bg: #1a0610;
   --bg-2: #3b0b20;
@@ -16,7 +16,6 @@
   --gold: #e8c58e;
   --ink: #fdeff2;
   --muted: #d3a7b4;
-  --paper: #fff6f2;
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: dark;
@@ -37,8 +36,8 @@ body {
 
 .scene {
   position: absolute; inset: 0;
-  display: flex; flex-direction: column; align-items: center; justify-content: safe center;
-  gap: 26px; padding: 28px 20px; text-align: center; overflow-y: auto;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 28px; padding: 24px 20px; text-align: center;
   opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility .9s;
   z-index: 1;
 }
@@ -47,12 +46,12 @@ body {
 .eyebrow { color: var(--gold); letter-spacing: .28em; text-transform: uppercase; font-size: 12px; font-weight: 600; }
 h1, h2 { font-family: var(--font-display); font-weight: 500; font-style: italic; text-wrap: balance; line-height: 1.1; }
 h1 { font-size: clamp(38px, 10vw, 64px); }
-h2 { font-size: clamp(38px, 10.5vw, 68px); }
-.lead { color: var(--muted); max-width: 32ch; line-height: 1.6; }
+h2 { font-size: clamp(40px, 11vw, 72px); }
+.lead { color: var(--muted); max-width: 30ch; line-height: 1.6; }
 
 .btn {
   font: 600 16px var(--font-body); cursor: pointer; border: 0; border-radius: 999px;
-  padding: 14px 30px; min-width: 120px; transition: transform .2s ease, box-shadow .2s ease;
+  padding: 14px 34px; min-width: 120px; transition: transform .2s ease, box-shadow .2s ease;
 }
 .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .btn.primary { background: linear-gradient(135deg, #f3c9a0, var(--gold)); color: #3b0b20; box-shadow: 0 8px 28px rgba(232,197,142,.28); }
@@ -60,10 +59,10 @@ h2 { font-size: clamp(38px, 10.5vw, 68px); }
 .btn.ghost { background: transparent; color: var(--muted); border: 1px solid rgba(233,163,182,.45); }
 
 /* Envelope */
-.env { position: relative; width: min(280px, 72vw); aspect-ratio: 280 / 185; cursor: pointer; filter: drop-shadow(0 18px 30px rgba(0,0,0,.5)); animation: float 4s ease-in-out infinite; border: 0; background: none; flex: none; }
+.env { position: relative; width: min(280px, 72vw); aspect-ratio: 280 / 185; cursor: pointer; filter: drop-shadow(0 18px 30px rgba(0,0,0,.5)); animation: float 4s ease-in-out infinite; border: 0; background: none; }
 .env .back, .env .front { position: absolute; inset: 0; border-radius: 6px; }
 .env .back { background: #7a1c3d; }
-.env .paper { position: absolute; left: 8%; right: 8%; top: 8%; height: 80%; background: var(--paper); border-radius: 4px; transition: transform .9s ease .3s; }
+.env .paper { position: absolute; left: 8%; right: 8%; top: 8%; height: 80%; background: #fff3f0; border-radius: 4px; transition: transform .9s ease .3s; }
 .env .front { background: linear-gradient(160deg, #a22650, #86193f); clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); }
 .env .flap { position: absolute; left: 0; right: 0; top: 0; height: 58%; background: #b02f5b; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transition: transform .8s ease; }
 .env .seal { position: absolute; left: 50%; top: 52%; width: 46px; height: 46px; margin: -23px 0 0 -23px; z-index: 3; transition: opacity .4s ease; }
@@ -72,42 +71,27 @@ h2 { font-size: clamp(38px, 10.5vw, 68px); }
 .env.open .seal { opacity: 0; }
 @keyframes float { 50% { transform: translateY(-8px); } }
 
-/* Portrait */
-.portrait { width: clamp(120px, 34vw, 160px); aspect-ratio: 1; border-radius: 50%; padding: 5px; background: linear-gradient(135deg, #f3c9a0, var(--rose)); box-shadow: 0 14px 34px rgba(0,0,0,.5), 0 0 0 8px rgba(233,163,182,.12); flex: none; }
-.portrait[hidden] { display: none; }
-.portrait img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
-
 /* Letter */
-.letter { max-width: 34ch; display: flex; flex-direction: column; gap: 20px; }
+.letter { max-width: 34ch; display: flex; flex-direction: column; gap: 22px; }
 .letter p { font-family: var(--font-display); font-style: italic; font-size: clamp(22px, 5.6vw, 30px); line-height: 1.35; opacity: 0; transform: translateY(14px); transition: opacity 1s ease, transform 1s ease; }
 .letter.play p { opacity: 1; transform: none; }
-.later { opacity: 0; transition: opacity 1s ease; pointer-events: none; }
-.later.show { opacity: 1; pointer-events: auto; }
-
-/* Photos */
-.photos { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; max-width: 520px; }
-.polaroid { width: clamp(128px, 40vw, 170px); background: var(--paper); padding: 8px 8px 12px; border-radius: 3px; box-shadow: 0 12px 26px rgba(0,0,0,.45); color: #5a1a30; }
-.polaroid:nth-child(odd) { transform: rotate(-3deg); }
-.polaroid:nth-child(even) { transform: rotate(3deg); }
-.big-line { font-family: var(--font-display); font-style: italic; font-size: clamp(28px, 7.5vw, 40px); line-height: 1.25; max-width: 20ch; text-wrap: balance; }
-.polaroid.big { width: clamp(210px, 64vw, 300px); }
-.polaroid.big figcaption { font-size: 21px; line-height: 1.25; }
-.polaroid .frame { aspect-ratio: 1; background: #f0d9d9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.polaroid img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.polaroid .frame svg { width: 34%; height: 34%; opacity: .55; }
-.polaroid figcaption { font-family: var(--font-display); font-style: italic; font-size: 17px; margin-top: 8px; }
+#next { opacity: 0; transition: opacity 1s ease; pointer-events: none; }
+#next.show { opacity: 1; pointer-events: auto; }
 
 /* Question */
-.answers { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
-.sign { font-family: var(--font-display); font-style: italic; font-size: 24px; color: var(--gold); }
+.ring { width: 84px; height: 84px; }
+.answers { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; min-height: 54px; }
+#no.fly { position: fixed; z-index: 5; transition: left .25s ease, top .25s ease; }
+.hint { color: var(--muted); font-size: 14px; min-height: 20px; }
 
-/* Hearts */
+/* Yes */
 .heart-rise { position: fixed; bottom: -40px; width: 26px; height: 26px; z-index: 2; pointer-events: none; animation: rise var(--d, 5s) linear forwards; }
 @keyframes rise { to { transform: translateY(-115vh) translateX(var(--x, 0)) rotate(var(--r, 0deg)); opacity: 0; } }
+.sign { font-family: var(--font-display); font-style: italic; font-size: 24px; color: var(--gold); }
 
 @media (prefers-reduced-motion: reduce) {
   .env { animation: none; }
-  .scene, .letter p, .later { transition-duration: .01s; }
+  .scene, .letter p, #next { transition-duration: .01s; }
 }
 </style>
 </head>
@@ -122,44 +106,53 @@ h2 { font-size: clamp(38px, 10.5vw, 68px); }
     <span class="paper"></span>
     <span class="front"></span>
     <span class="flap"></span>
-    <svg class="seal" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e8c58e" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.7 1.1 5.6 3.2C13.9 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>
+    <svg class="seal" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e8c58e" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.7 1.1 5.6 3.2C13.900 6.100 15.600 5 17.600 5 21 5 23.100 8.400 21.600 11.800 19.500 16.400 12 21 12 21z"/></svg>
   </button>
-  <h1>Salom, <span class="who">Nasiba xon</span></h1>
-  <p class="lead">Men shu saytni senga aytmoqchi bo'lgan gaplarimni aytish uchun yasadim. Konvertni ochib o'qib ko'rasanmi?</p>
+  <h1>Xush kelibsan, <span class="who">sevgilim</span></h1>
+  <p class="lead">Senga bir maktubim bor. Uni ochish uchun konvertga bos.</p>
 </main>
 
 <!-- 2. Letter -->
 <section class="scene" id="s2">
-  <p class="eyebrow">Kechirim maktubi</p>
+  <p class="eyebrow">Maktub</p>
   <div class="letter" id="letter">
-    <p>Men xato qildim. Buning uchun boshqani emas, faqat o'zimni ayblayman.</p>
-    <p>Sen bilan o'tirgan oddiy kechalar, birga kulgan kunlarimiz hayotimning eng yaxshi damlari edi.</p>
-    <p>Seni yo'qotganimdan keyingina nimaga ega ekanimni tushundim.</p>
-    <p>Hammasi uchun kechir. Va'da bermayman, ishim bilan ko'rsataman.</p>
+    <p>Seni ko'rgan kundan beri dunyo boshqacha chiroyli bo'lib qoldi.</p>
+    <p>Sen kulganingda vaqt to'xtab qolgandek bo'ladi.</p>
+    <p>Har tong ismingni eslab uyg'onaman, har kech sen haqingda o'ylab uxlayman.</p>
+    <p>Qolgan umrimni sen bilan, bir uyda, bir dasturxonda, bir orzuda o'tkazgim keladi.</p>
   </div>
-  <button class="btn primary later" id="next1">Davom etish</button>
+  <button class="btn primary" id="next">Davom etish</button>
 </section>
 
-<!-- 3. Photos -->
+<!-- 3. Question -->
 <section class="scene" id="s3">
-  <p class="eyebrow">Xotira</p>
-  <h2>Eslaysanmi?</h2>
-  <p class="big-line">Birga o'tgan damlarimiz, vaqtlarimiz va niyatlarimiz.</p>
-  <p class="lead">Qilgan xatolarimni tushundim.</p>
-  <p class="sign hers"></p>
+  <svg class="ring" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="40" r="16" fill="none" stroke="#e8c58e" stroke-width="4"/>
+    <path d="M24 17 L32 8 L40 17 L32 26 Z" fill="#fdeff2" stroke="#e9a3b6" stroke-width="2" stroke-linejoin="round"/>
+  </svg>
+  <h2>Menga turmushga chiqasanmi?</h2>
+  <div class="answers">
+    <button class="btn primary" id="yes">Ha</button>
+    <button class="btn ghost" id="no">Yo'q</button>
+  </div>
+  <p class="hint" id="hint"></p>
+</section>
+
+<!-- 4. Yes -->
+<section class="scene" id="s4">
+  <p class="eyebrow">Ha dedi</p>
+  <h2>Rahmat, hayotim!</h2>
+  <p class="lead">Meni dunyodagi eng baxtli insonga aylantirding. Bugundan boshlab har kunimiz bayram bo'ladi.</p>
+  <p class="sign">Hurmat bilan, Azamat</p>
 </section>
 
 <script>
-/* Ismlarni va rasmlarni shu yerda o'zgartiring */
-var HER_NAME = "Nasiba xon";
-/* Uning rasmi: "data:image/jpeg;base64,..." ko'rinishida yoziladi */
-var HER_PHOTO = "";
+/* Ismlarni shu yerda o'zgartiring */
+var HER_NAME = "sevgilim";
 var HIS_NAME = "Hurmat bilan, Azamat";
 
-
 document.querySelectorAll(".who").forEach(function (el) { el.textContent = HER_NAME; });
-
-document.querySelectorAll(".hers").forEach(function (el) { el.textContent = HIS_NAME; });
+document.querySelector(".sign").textContent = HIS_NAME;
 
 var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -175,19 +168,59 @@ env.addEventListener("click", function () {
     show("s2");
     var letter = document.getElementById("letter");
     var lines = letter.querySelectorAll("p");
-    lines.forEach(function (p, i) { p.style.transitionDelay = (0.6 + i * 1.6) + "s"; });
+    lines.forEach(function (p, i) { p.style.transitionDelay = (0.6 + i * 1.5) + "s"; });
     letter.classList.add("play");
-    setTimeout(function () { document.getElementById("next1").classList.add("show"); }, (0.6 + lines.length * 1.6) * 1000);
+    setTimeout(function () { document.getElementById("next").classList.add("show"); }, (0.6 + lines.length * 1.5) * 1000);
   }, 1400);
 }, { once: true });
 
-document.getElementById("next1").addEventListener("click", function () { show("s3"); burst(); });
+/* Scene 2 -> 3 */
+document.getElementById("next").addEventListener("click", function () { show("s3"); });
+
+/* Scene 3: the "Yo'q" button runs away */
+var no = document.getElementById("no");
+var hint = document.getElementById("hint");
+var tries = 0;
+var hints = ["Nima? Qayta urinib ko'r", "Tugma qochyapti", "Yana bir urinish?", "Yuraging 'ha' deyapti", "Oxirgi imkoniyat"];
+
+function sayYes() {
+  show("s4");
+  burst();
+}
+function dodge(e) {
+  if (tries >= 5) { return; }
+  if (e) { e.preventDefault(); }
+  tries++;
+  no.classList.add("fly");
+  var w = no.offsetWidth, h = no.offsetHeight;
+  var x = 12 + Math.random() * (window.innerWidth - w - 24);
+  var y = 12 + Math.random() * (window.innerHeight - h - 24);
+  no.style.left = x + "px";
+  no.style.top = y + "px";
+  hint.textContent = hints[Math.min(tries - 1, hints.length - 1)];
+  if (tries >= 5) {
+    no.textContent = "Xo'p, ha";
+    no.classList.remove("ghost");
+    no.classList.add("primary");
+  }
+}
+no.addEventListener("pointerenter", dodge);
+no.addEventListener("pointerdown", function (e) {
+  if (tries >= 5) { sayYes(); } else { dodge(e); }
+});
+no.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    if (tries >= 5) { sayYes(); } else { dodge(e); }
+  }
+});
+document.getElementById("yes").addEventListener("click", sayYes);
 
 /* Hearts rising on "Ha" */
 function burst() {
-  var svg = '<svg viewBox="0 0 24 24"><path fill="COLOR" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.7 1.1 5.6 3.2C13.9 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>';
+  var svg = '<svg viewBox="0 0 24 24"><path fill="COLOR" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.7 1.1 5.600 3.200C13.900 6.100 15.600 5 17.600 5 21 5 23.100 8.400 21.600 11.800 19.500 16.400 12 21 12 21z"/></svg>';
   var colors = ["#e9a3b6", "#e8c58e", "#ff6f91", "#fdeff2"];
-  var count = reduce ? 12 : 40;
+  var count = reduce ? 12 : 46;
   for (var i = 0; i < count; i++) {
     (function (i) {
       setTimeout(function () {
